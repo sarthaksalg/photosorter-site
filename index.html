@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Sorter</title>
+<meta name="description" content="Your family's photos, kept at home. Set up Photo Sorter on a home computer, connect phones and the TV.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<style>
+:root {
+  --bg: #f5f5f7; --card: #ffffff; --ink: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7;
+  --accent: #0a66d8; --accent-ink: #ffffff; --accent-soft: #e3eefc; --glass: rgba(245,245,247,.72);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000; --card: #1c1c1e; --ink: #f5f5f7; --muted: #98989d; --line: #38383a;
+          --accent: #4da3ff; --accent-ink: #fff; --accent-soft: #14365e; --glass: rgba(0,0,0,.72); }
+  .btn.primary { background: #1b6fe0; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+header { position: sticky; top: 0; z-index: 5; background: var(--glass); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+         border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+header .wrap { display: flex; align-items: center; gap: 22px; height: 52px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+.brand img { width: 26px; height: 26px; }
+header nav { margin-left: auto; display: flex; gap: 20px; font-size: 14px; }
+header nav a { color: var(--ink); opacity: .8; }
+
+.hero { text-align: center; padding: 88px 0 64px; }
+.hero h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 18px; font-weight: 700; }
+.hero p { font-size: clamp(19px, 2.4vw, 23px); color: var(--muted); max-width: 640px; margin: 0 auto 32px; line-height: 1.4; letter-spacing: -.01em; }
+.btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 99px; font-weight: 600; font-size: 16px;
+       border: 1px solid var(--line); color: var(--ink); background: var(--card); transition: transform .1s ease-out; }
+.btn:hover { text-decoration: none; }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+.small { font-size: 14px; color: var(--muted); }
+
+section { padding: 56px 0; }
+h2 { font-size: clamp(30px, 4.4vw, 44px); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 10px; }
+.lede { color: var(--muted); font-size: 19px; max-width: 640px; margin: 0 0 32px; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tile { background: var(--card); border-radius: 22px; padding: 26px; }
+.tile svg { width: 34px; height: 34px; color: var(--accent); margin-bottom: 14px; }
+.tile h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.015em; }
+.tile p { margin: 0; color: var(--muted); font-size: 16px; }
+
+.steps { counter-reset: s; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.step { background: var(--card); border-radius: 22px; padding: 26px 28px 26px 84px; position: relative; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 26px; top: 24px; width: 38px; height: 38px; border-radius: 50%;
+                background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 18px; }
+.step h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.015em; }
+.step ol, .step ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink); }
+.step li { margin: 6px 0; }
+.step .note { margin-top: 12px; font-size: 15px; color: var(--muted); }
+code, .addr { overflow-wrap: anywhere; font: 600 15px/1.4 ui-monospace, "SF Mono", Consolas, monospace; background: var(--bg); padding: 2px 7px; border-radius: 7px; }
+
+.dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card { background: var(--card); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 6px; }
+.card h3 { margin: 0; font-size: 22px; letter-spacing: -.015em; }
+.card .meta { color: var(--muted); font-size: 15px; flex: 1; }
+.card .btn { align-self: flex-start; margin-top: 14px; }
+.soon { opacity: .75; }
+
+.faq details { background: var(--card); border-radius: 18px; padding: 0 22px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 22px; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details > div { padding: 0 0 18px; color: var(--muted); }
+.faq details > div p { margin: 0 0 10px; }
+
+.private { text-align: center; padding: 72px 0; }
+.private h2 { max-width: 720px; margin: 0 auto 12px; }
+.private p { color: var(--muted); font-size: 19px; max-width: 620px; margin: 0 auto; }
+
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .tiles, .dl { grid-template-columns: 1fr; }
+  header nav { display: none; }
+  .hero { padding: 56px 0 40px; }
+  .step { padding: 22px 20px 22px 70px; }
+  .step::before { left: 18px; top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.svg" alt="">Photo Sorter</a>
+    <nav><a href="#setup">Set up</a><a href="#downloads">Downloads</a><a href="#help">Help</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Your family's photos,<br>kept at home.</h1>
+    <p>One computer at home holds every photo. Phones sort what you take, and the TV plays slideshows. Nothing is uploaded to anyone's cloud.</p>
+    <div class="btns">
+      <a class="btn primary" href="#setup">Set it up</a>
+      <a class="btn" href="#downloads">Downloads</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="tiles">
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <h3>A computer at home</h3>
+        <p>Keeps every original, finds copies, puts photos into albums and backs them up to a USB drive.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        <h3>Your phones</h3>
+        <p>Swipe through new photos: keep, delete or pick an album. Take albums along offline, in small or full size.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M7 21h10"/><path d="M10 8.5v5l4-2.5z"/></svg>
+        <h3>The TV</h3>
+        <p>Open a page in the TV's browser, pick an album, and play a slideshow with the remote.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup">
+    <h2>Set it up</h2>
+    <p class="lede">About fifteen minutes. Everything happens on your home Wi-Fi.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>On the home computer</h3>
+        <ol>
+          <li>Download <b>Photo Sorter for Windows</b> below and unzip it into a folder you'll keep, like <code>Documents\Photo Sorter</code>.</li>
+          <li>Open <b>PhotoSorter.exe</b>. If Windows asks about the network, allow it on <b>private networks</b>.</li>
+          <li>Tell it where your photos are and whose they are.</li>
+          <li>Open <b>Phone and TV</b>. Give your home a name, such as <i>The Sharmas</i> (phones and TVs show it), turn on phone access, and turn on <b>Keep running in the background</b>. Photo Sorter then starts with Windows and keeps the computer awake, so phones and the TV can always reach it.</li>
+        </ol>
+        <p class="note">Any always-on Windows computer works: an old laptop is fine. Keep it plugged in.</p>
+      </div>
+      <div class="step">
+        <h3>On each Android phone</h3>
+        <ol>
+          <li>Install the app: scan the code on the computer's <b>Phone and TV</b> page, or download it below. Allow <i>Install unknown apps</i> when asked.</li>
+          <li>Open it on home Wi-Fi. It finds your computer by itself.</li>
+          <li>Type the code shown on the computer. That's it. Later updates come through the app.</li>
+        </ol>
+      </div>
+      <div class="step">
+        <h3>On the TV</h3>
+        <ol>
+          <li>Open the TV's web browser (on a Samsung TV it's called <b>Internet</b>).</li>
+          <li>Type the TV address shown on the computer's <b>Phone and TV</b> page. It looks like <span class="addr">http://192.168.1.20:8770/tv</span>. Bookmark it.</li>
+          <li>The TV shows a 6-digit code. Approve it on the computer, or in the phone app under <b>Connect a TV</b>.</li>
+        </ol>
+        <p class="note">Choose on the computer whether TVs see all albums or only shared ones. Private photos never show on a TV.</p>
+      </div>
+      <div class="step">
+        <h3>iPhone and iPad</h3>
+        <p style="margin:0">Coming next: an app you add from Safari to the Home Screen, with the same sorting, albums and offline copies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <h2>Downloads</h2>
+    <p class="lede">The same downloads for every home. Each home runs its own copy.</p>
+    <div class="dl">
+      <div class="card">
+        <h3>Photo Sorter for Windows</h3>
+        <div class="meta">Version 2.4 · Windows 10 or 11 · Unzip and run, no installer.</div>
+        <a class="btn primary" href="downloads/PhotoSorter-2.4.zip" download>Download for Windows</a>
+      </div>
+      <div class="card">
+        <h3>Photo Sorter for Android</h3>
+        <div class="meta">Version 2.0 · Android 8 or later. The computer also carries this app and offers updates to phones.</div>
+        <a class="btn primary" href="downloads/PhotoSorter.apk" download>Download the app</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="private">
+    <h2>Your photos never leave your house.</h2>
+    <p>This page only has the downloads and the guide. It can't see your photos, your computer or your phones. Each home's Photo Sorter is separate: two families using it never see each other's photos.</p>
+  </div>
+
+  <section id="help" class="faq">
+    <h2>Help</h2>
+    <p class="lede">The things that usually come up.</p>
+    <details>
+      <summary>The phone app can't find the computer</summary>
+      <div>
+        <p>Make sure the phone is on the home Wi-Fi (not mobile data, not a guest network) and Photo Sorter is open on the computer with phone access on.</p>
+        <p>If Windows asked about the network the first time and it was refused, open Windows Security, then Firewall, then Allow an app, and tick Photo Sorter for private networks.</p>
+        <p>Still nothing? Tap <i>Type the address yourself</i> in the app and use the address shown on the computer's Phone and TV page.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The TV says the code ran out</summary>
+      <div><p>Codes last 15 minutes. Reload the page on the TV for a fresh one and approve it straight away.</p></div>
+    </details>
+    <details>
+      <summary>Can we use it away from home?</summary>
+      <div><p>Not yet. Phones work with the computer on home Wi-Fi. Albums you've downloaded to the phone work anywhere, and decisions you make there are sent when you're home again.</p></div>
+    </details>
+    <details>
+      <summary>Does it delete anything on its own?</summary>
+      <div>
+        <p>No. Copies are held for you to confirm, deleted photos go to a bin first, and the phone only removes photos after the computer has checked its copy byte for byte, and after you say so.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How do backups work?</summary>
+      <div><p>Plug in a USB drive and turn on Backups in Settings on the computer. It copies new and changed photos every night, keeps older versions for a while, and can encrypt the drive with a password.</p></div>
+    </details>
+    <details>
+      <summary>Setting it up for another family</summary>
+      <div>
+        <p>Send them this page. They install it on their own computer and pair their own phones and TV. Nothing connects the two homes.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Updating</summary>
+      <div><p>On the computer, download the new version and unzip it over the old folder. Your library and settings stay where they are. Phones see "A new version is on your PC" and update from there.</p></div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Photo Sorter · runs on your own computer, on your own network.</div>
+</footer>
+</body>
+</html>
