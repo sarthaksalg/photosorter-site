@@ -1,4 +1,4 @@
-# Photo Sorter website
+# Snappi website
 
 A single static page: the setup guide and the downloads. It knows nothing about any home, so the same page serves you, your brother, anyone.
 
@@ -9,8 +9,9 @@ site/
   index.html
   icon.svg, icon-180.png
   downloads/
-    PhotoSorter-2.4.zip   <- the Windows zip
-    PhotoSorter.apk       <- the Android app (same file the PC carries)
+    Snappi-2.7.zip        <- the Windows zip
+    Snappi-TV.wgt         <- the Samsung TV app
+    Snappi.apk            <- the Android app (same file the PC carries)
 ```
 
 On a new release, replace the two files in `downloads/` and update the two version lines in `index.html` (search for "Version").
