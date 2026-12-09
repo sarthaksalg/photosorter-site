@@ -130,7 +130,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 13p
       <div class="tile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M7 21h10"/><path d="M10 8.5v5l4-2.5z"/></svg>
         <h3>The TV</h3>
-        <p>Open a page in the TV's browser, pick an album, and play a slideshow with the remote.</p>
+        <p>A TV app for Samsung and Android TVs: albums by year, slideshows with the remote, the screen kept awake.</p>
       </div>
     </div>
   </section>
@@ -177,8 +177,21 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 13p
         <p class="note">Choose on the computer whether TVs see all albums or only shared ones. Private photos never show on a TV.</p>
       </div>
       <div class="step">
-        <h3>iPhone and iPad</h3>
-        <p style="margin:0">Coming next: an app you add from Safari to the Home Screen, with the same sorting, albums and offline copies.</p>
+        <h3>On an Android TV, Google TV or Fire TV</h3>
+        <ol>
+          <li>Install the free <b>Downloader</b> app from the TV's app store, and allow it to install apps when the TV asks.</li>
+          <li>In Downloader, type the address shown on the computer's <b>Phone and TV</b> page under Android TV. It looks like <span class="addr">http://192.168.1.20:8770/tv/android.apk</span>. Install it.</li>
+          <li>Open <b>Snappi</b>. It finds your computer and shows a 6-digit code to approve, like the Samsung app. It updates itself with the computer app.</li>
+        </ol>
+      </div>
+      <div class="step">
+        <h3>iPhone, iPad and other computers</h3>
+        <ol>
+          <li>On the computer's <b>Phone and TV</b> page, find <b>Web app</b>.</li>
+          <li><b>iPhone or iPad:</b> point the camera at its QR code and tap the link: it connects by itself. Then in Safari, <i>Share → Add to Home Screen</i>.</li>
+          <li><b>A laptop:</b> open the address shown there (like <span class="addr">http://192.168.1.20:8770/app/</span>) in Chrome, Edge or Safari, type the code, and bookmark it.</li>
+        </ol>
+        <p class="note">Albums by year with the names on the covers, slideshows, adding photos, and crop and straighten, with the original always kept.</p>
       </div>
     </div>
   </section>
@@ -194,13 +207,18 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 13p
       </div>
       <div class="card">
         <h3>Snappi for Android</h3>
-        <div class="meta">Version 2.4 · Android 8 or later. The computer also carries this app and offers updates to phones.</div>
+        <div class="meta">Version 2.5 · Android 8 or later. The computer also carries this app and offers updates to phones.</div>
         <a class="btn primary" href="downloads/Snappi.apk" download>Download the app</a>
       </div>
       <div class="card">
         <h3>Snappi for Samsung TV</h3>
         <div class="meta">Version 2.0 · Samsung Smart TVs (Tizen). It loads its screens from your computer, so updating the computer app updates the TV. Install it with the steps under <a href="#setup">Set it up</a>.</div>
         <a class="btn primary" href="downloads/Snappi-TV.wgt" download>Download the TV app</a>
+      </div>
+      <div class="card">
+        <h3>Snappi for Android TV</h3>
+        <div class="meta">Version 1.0 · Android TV, Google TV, Fire TV. Easiest from the TV itself, using the address on the computer's Phone and TV page.</div>
+        <a class="btn primary" href="downloads/Snappi-AndroidTV.apk" download>Download the Android TV app</a>
       </div>
     </div>
   </section>
